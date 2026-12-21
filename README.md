@@ -193,16 +193,6 @@ The following test cases are relevant to the application's functionality.
 5. Updated Application Stage
 6. Application Filtering
 
-Save the screenshots in a folder named `screenshots` and insert them using Markdown:
-
-```markdown
-![Login Page](screenshots/login.png)
-
-![Dashboard](screenshots/dashboard.png)
-
-![Application List](screenshots/applications.png)
-```
-
 ## 10. AI Tools and Development Assistance
 
 AI tools were used as development assistance during the implementation process.
