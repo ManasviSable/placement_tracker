@@ -1,162 +1,88 @@
 # Placement Tracker – MERN Stack Application
 
-A web-based Placement Tracker that helps students manage and monitor their job and internship applications in one place. Users can create an account, log in securely, add applications, update their application stages, and keep track of upcoming dates.
+A web app that helps students keep job and internship applications in one place. Users can create an account, add applications, update their stage and keep track of upcoming dates.
 
 ## 1. Project Overview
+Application details and dates are easy to lose when they are scattered across different platforms. Placement Tracker keeps them in one private dashboard for each user.
 
-Managing multiple placement and internship applications can become difficult when application details, progress, and important dates are scattered across different platforms.
-
-The Placement Tracker provides a centralized dashboard where users can maintain their application records and monitor their progress.
-
-Each user has a private account, and application records are associated with that user.
-
-## 2. Key Features
-
-- **User Registration:** Create an account using an email address and password.
-- **User Login:** Log in using registered credentials.
-- **Secure Authentication:** Passwords are hashed before storage, and JWT is used for authentication.
-- **Add Applications:** Store company name, job role, application stage, and next important date.
-- **Update Applications:** Modify application details and update their progress.
-- **Delete Applications:** Remove application records.
-- **Application Filtering:** Filter applications based on their current stage.
-- **Upcoming Dates:** Identify applications with dates approaching soon.
-- **User-specific Data:** Users can access only their own application records.
+## 2. Features
+- Register and log in with email and password
+- Passwords hashed with bcrypt; private routes protected with JWT
+- Add applications with company, role and next date
+- Change an application's stage: Applied, Test, Interview, Offer or Rejected
+- Delete applications
+- Filter by stage
+- Highlight dates that are today or within the next 2 days
+- Each user can access only their own records
 
 ## 3. Technology Stack
-
 | Component | Technology |
 |---|---|
-| Frontend | React.js |
+| Frontend | React.js with Vite |
 | Backend | Node.js, Express.js |
-| Database | MongoDB |
-| ODM | Mongoose |
-| Authentication | JSON Web Token (JWT) |
-| Password Security | bcrypt |
-| API Communication | HTTP / REST API |
-| Development Tools | Visual Studio Code, Code0 |
+| Database | MongoDB with Mongoose |
+| Authentication | JSON Web Token |
+| Password security | bcryptjs |
+| API | REST over HTTP |
 
-## 4. Application Architecture
-
-The application follows a client-server architecture.
-
-1. **Frontend – React.js:** Provides the user interface for registration, login, and managing placement applications.
-2. **Backend – Node.js and Express.js:** Handles authentication, application operations, validation, and API requests.
-3. **Database – MongoDB:** Stores user information and placement application records.
-4. **Authentication – JWT:** Verifies authenticated users and protects application-related routes.
-
-### Application Flow
-
+## 4. Architecture
 ```text
-             USER
-               |
-               v
-       REACT FRONTEND
-               |
-               v
-        EXPRESS API
-               |
-        JWT AUTHENTICATION
-               |
-               v
-        BACKEND LOGIC
-               |
-               v
-          MONGODB
-               |
-               v
-       RESPONSE TO USER
+React frontend → Express API → JWT check (private routes) → Mongoose → MongoDB
 ```
+
+| Method | Route | Purpose |
+|---|---|---|
+| POST | /api/register | Create account |
+| POST | /api/login | Log in |
+| GET | /api/applications | List own applications |
+| POST | /api/applications | Add an application |
+| PATCH | /api/applications/:id | Change stage |
+| DELETE | /api/applications/:id | Delete an application |
 
 ## 5. Database Design
+**User:** email (unique), password (hashed)
 
-The application uses two main data models.
-
-### User
-
-| Field | Description |
-|---|---|
-| Email | User's registered email address |
-| Password | Hashed password |
-
-### Application
-
-| Field | Description |
-|---|---|
-| User | Reference to the owner of the application |
-| Company | Company name |
-| Role | Job or internship role |
-| Stage | Current application stage |
-| Next Date | Upcoming application-related date |
-
-Each application is associated with a specific user. This ensures that users cannot access another user's application records.
+**Application:** user (owner), company, role, stage, nextDate, createdAt, updatedAt
 
 ## 6. Project Structure
-
 ```text
 placement-tracker/
-│
 ├── client/
-│   └── src/
-│       ├── App.jsx
-│       └── api.js
-│
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/ (main.jsx, App.jsx, api.js, style.css)
+├── screenshots/
 ├── server/
 │   ├── index.js
+│   ├── models.js
 │   ├── package.json
-│   └── .env
-│
-├── README.md
-└── .gitignore
+│   └── .env.example
+├── .gitignore
+├── GUIDE.md
+└── README.md
 ```
 
-*Update this structure if your actual project contains additional folders or files.*
-
-## 7. Installation and Setup
-
-### Prerequisites
-
-- Node.js 20.6 or later
-- MongoDB Atlas account or a local MongoDB instance
-- npm
-- Visual Studio Code
-
-### Step 1: Clone the Repository
+## 7. Setup and Run
+You need Node.js 20.6 or later, npm, and MongoDB (local or Atlas).
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
-cd placement-tracker
-```
-
-### Step 2: Configure the Backend
-
-```bash
+cd YOUR_REPOSITORY_FOLDER
 cd server
 npm install
 ```
 
-Create a `.env` file inside the `server` folder:
+Copy `server/.env.example` to `server/.env` and set:
 
 ```env
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_private_jwt_secret
-PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
 ```
 
-Replace the placeholder values with your own credentials. Do not upload the `.env` file to GitHub.
+Run `npm start`. The API runs at `http://localhost:5000`.
 
-Start the backend:
-
-```bash
-npm start
-```
-
-The backend runs at:
-
-`http://localhost:5000`
-
-### Step 3: Configure the Frontend
-
-Open another terminal:
+In a second terminal, from the project folder:
 
 ```bash
 cd client
@@ -164,76 +90,42 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed in the terminal to access the application.
+Open the address shown in the terminal. Never upload `.env` to GitHub.
 
-## 8. Testing
-
-The following test cases are relevant to the application's functionality.
-
-| Test Case | Expected Result |
-|---|---|
-| Register a new user | Account should be created |
-| Register with an existing email | Duplicate registration should be rejected |
-| Login with incorrect credentials | Login should fail |
-| Add an application | Application should be saved |
-| Update application stage | Updated stage should be displayed |
-| Filter applications | Matching applications should be displayed |
-| Delete an application | Selected record should be removed |
-| Refresh the application | Existing records should remain available |
-| Login using another account | First user's records should not be accessible |
-
-**Testing evidence:** Add the results of the tests you actually performed. Do not mark a test as passed unless you have verified it.
+## 8. Test Cases
+| Test case | Expected result | Actual result |
+|---|---|---|
+| Register a new user | Account is created | Passed |
+| Log in with correct details | Dashboard opens | Passed |
+| Register an existing email | Rejected | Not yet tested |
+| Wrong password | Login fails | Not yet tested |
+| Add an application | It is saved | Passed |
+| Change stage | New stage is shown | Not yet tested |
+| Filter | Only matching records shown | Not yet tested |
+| Delete | Record is removed | Not yet tested |
+| Refresh the page | Records remain | Not yet tested |
+| Log in as another user | First user's records are hidden | Not yet tested |
 
 ## 9. Screenshots
+Screenshots of the application are available in the `screenshots` folder.
 
-1. Registration/Login Page
-2. Main Dashboard
-3. Add Application Form
-4. Application List
-5. Updated Application Stage
-6. Application Filtering
-
-## 10. AI Tools and Development Assistance
-
-AI tools were used as development assistance during the implementation process.
-
+## 10. AI Development Experience
 | Tool | Purpose |
 |---|---|
-| Claude | Initial project scaffolding and development guidance |
-| ChatGPT | Technical guidance, setup assistance, troubleshooting, and documentation |
-| Code0 (VS Code Extension) | Document actual coding activities performed using the required extension |
+| Claude | Generated the starter code, setup guide and README draft |
+| ChatGPT | Technical guidance, setup help, troubleshooting and documentation |
 
-### Code0 Development Activities
+**Code0:** No development activities have been completed with Code0 yet.
 
-Document 3–5 genuine activities performed using Code0. For each activity, include what you asked Code0 to do and how you independently checked the result.
+## 11. Security
+- Passwords are stored only as hashes
+- Every application query is limited to the logged-in user
+- Secrets are kept in environment variables
 
-| Activity | Work Performed | Independent Verification |
-|---|---|---|
-| 1 | [Describe your actual Code0 activity] | [Explain how you checked it] |
-| 2 | [Describe your actual Code0 activity] | [Explain how you checked it] |
-| 3 | [Describe your actual Code0 activity] | [Explain how you checked it] |
+## 12. Known Limitations
+- Company, role and date cannot be edited after adding
+- No password reset or reminders
+- The login token is kept in localStorage
 
-AI-generated suggestions were reviewed and tested rather than being accepted without verification.
-
-## 11. Security Considerations
-
-- Passwords are hashed before being stored in the database.
-- JWT authentication is used to protect private routes.
-- Application records are associated with their respective users.
-- Backend operations restrict users to their own records.
-- Environment variables are used for sensitive configuration.
-- The `.env` file should not be committed to the public repository.
-
-## 12. Future Enhancements
-
-- Dashboard statistics and visual analytics.
-- Search applications by company or role.
-- Application reminders and notifications.
-- Export application records.
-- More detailed placement progress tracking.
-
-## 13. Conclusion
-
-The Placement Tracker is a MERN stack application designed to simplify the process of managing job and internship applications. It combines user authentication, database management, and application tracking in a single platform.
-
-The project demonstrates the practical use of React.js, Node.js, Express.js, MongoDB, REST APIs, and JWT-based authentication.
+## 13. Future Enhancements
+Editing, search, reminders, export and simple statistics.
